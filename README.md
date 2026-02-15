@@ -40,7 +40,7 @@ This platform transforms raw **Opta F24 event data** into **actionable tactical 
 
 ```bash
 # Clone repository
-git clone <your-repo-url>
+git clone https://github.com/nutcas3/tactical-system.git
 cd tactical-system
 
 # Configure environment
