@@ -1,0 +1,24 @@
+{
+  "name": "Counter Attack",
+  "verticality_threshold": 20.0,
+  "pressing_height": 40.0,
+  "width_preference": 55.0,
+  "directness_index": 0.75,
+  "alert_thresholds": {
+    "pressing_too_high": {
+      "metric": "defensive_line",
+      "value": 55.0,
+      "severity": "HIGH"
+    },
+    "slow_transition": {
+      "metric": "transition_speed",
+      "value": 6.0,
+      "severity": "MEDIUM"
+    },
+    "lack_of_directness": {
+      "metric": "directness_ratio",
+      "value": 0.55,
+      "severity": "HIGH"
+    }
+  }
+}

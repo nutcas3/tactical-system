@@ -1,0 +1,24 @@
+{
+  "name": "Gegenpressing",
+  "verticality_threshold": 15.0,
+  "pressing_height": 65.0,
+  "width_preference": 68.0,
+  "directness_index": 0.65,
+  "alert_thresholds": {
+    "pressing_breakdown": {
+      "metric": "defensive_line",
+      "value": 55.0,
+      "severity": "HIGH"
+    },
+    "verticality_drop": {
+      "metric": "directness_ratio",
+      "value": 0.45,
+      "severity": "MEDIUM"
+    },
+    "system_drift": {
+      "metric": "directness_deviation",
+      "value": 0.20,
+      "severity": "CRITICAL"
+    }
+  }
+}
