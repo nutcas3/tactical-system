@@ -17,20 +17,20 @@ This platform transforms raw **Opta F24 event data** into **actionable tactical 
 
 - ⚡ **Real-time Processing**: Ingest Opta events at 25Hz with <50ms latency
 - **Tactical Intelligence**: Automatically detect pressing breakdowns, verticality drops, and system drift
-- 📊 **Style-Fit Scoring**: Evaluate potential signings against your tactical philosophy (0-100 scale)
+- **Style-Fit Scoring**: Evaluate potential signings against your tactical philosophy (0-100 scale)
 - **Live Visualization**: Interactive pitch map with player highlighting and tactical heatmaps
 - **Bench Integration**: Push critical alerts directly to coaching staff's iPads
 
 ---
 
-## 🚀 Quick Start
+## Quick Start
 
 ### Prerequisites
 
 - Docker 24.0+ and Docker Compose 2.20+
-- Node.js 20+ (for local dashboard development)
-- Go 1.21+ (for local backend development)
-- Python 3.11+ (for local analytics development)
+- Bun 1.0+ or Node.js 20+ (for dashboard development)
+- Go 1.25+ (for backend development)
+- Python 3.11+ with uv (for analytics development)
 
 ### Installation
 
@@ -41,10 +41,12 @@ cd tactical-system
 
 # Configure environment
 cp .env.example .env
-# Edit .env with your configuration
 
 # Start all services
 docker-compose up -d
+
+# Or use Makefile
+make docker-up
 
 # Verify deployment
 docker-compose ps
@@ -57,7 +59,7 @@ open http://localhost:3000
 
 ---
 
-## 📁 Project Structure
+## Project Structure
 
 ```
 tactical-system/
@@ -78,31 +80,24 @@ tactical-system/
 │   │   ├── xg_model.py          # Expected Goals model
 │   │   └── Dockerfile
 │   │
-│   └── dashboard/               # React/Next.js UI
 │       ├── src/
-│       │   ├── app/             # Next.js app router
-│       │   ├── components/      # React components
-│       │   ├── hooks/           # Custom hooks (WebSocket)
-│       │   └── types/           # TypeScript types
-│       └── Dockerfile
-│
+│       │   ├── components/  # UI components
+│       │   │   └── pitch3d/ # 3D pitch visualization
+│       │   ├── hooks/       # React hooks
+│       │   └── types/       # TypeScript types
+
 ├── config/
-│   └── styles/                  # Tactical style definitions
-│       ├── gegenpressing.json   # Klopp's Liverpool
-│       ├── positional_play.json # Guardiola's Man City
-│       └── counter_attack.json  # Mourinho's Chelsea
-│
+│   └── styles/              # Tactical style definitions (YAML)
 ├── db/
-│   └── init.sql                 # TimescaleDB schema
-│
-├── docker-compose.yml           # Service orchestration
-├── .env.example                 # Environment template
-└── README.md                    # This file
+│   └── init.sql             # TimescaleDB schema
+├── Makefile                 # Service orchestration
+├── docker-compose.yml       # Container orchestration
+└── .env.example             # Environment template
 ```
 
 ---
 
-## 🎮 Usage Examples
+## Usage Examples
 
 ### 1. Send Opta Events via API
 
@@ -162,7 +157,7 @@ curl -X POST http://localhost:8000/api/v1/xg \
 
 ---
 
-## 🔧 Configuration
+## Configuration
 
 ### Define Your Tactical Style
 
@@ -193,7 +188,7 @@ docker-compose up -d
 
 ---
 
-## 📊 Key Metrics Explained
+## Key Metrics Explained
 
 | Metric | Description | Good Value |
 |--------|-------------|------------|
@@ -205,7 +200,7 @@ docker-compose up -d
 
 ---
 
-## 🏗️ Architecture
+## Architecture
 
 ```
 ┌─────────────────────────────────────────────────────────────┐
@@ -246,7 +241,7 @@ docker-compose up -d
 
 ---
 
-## 🛠️ Development
+## Development
 
 ### Run Services Individually
 
@@ -273,7 +268,7 @@ npm run dev
 
 ---
 
-## 🧪 Testing
+## Testing
 
 ### Test Style-Fit Calculator
 ```bash
@@ -296,7 +291,7 @@ npm run dev
 
 ---
 
-## 📈 Performance Benchmarks
+## Performance Benchmarks
 
 | Metric | Performance |
 |--------|-------------|
@@ -308,16 +303,16 @@ npm run dev
 
 ---
 
-## 🔐 Security
+## Security
 
-- 🔒 **TLS 1.3** for all external connections
-- 🔑 **JWT authentication** for API access
-- 🚫 **Network isolation** via Docker networks
-- 📝 **Audit logs** for all tactical alerts
+- **TLS 1.3** for all external connections
+- **JWT authentication** for API access
+- **Network isolation** via Docker networks
+- **Audit logs** for all tactical alerts
 
 ---
 
-## 📞 Support
+## Support
 
 For issues or questions:
 - Open an issue on GitHub
@@ -325,11 +320,10 @@ For issues or questions:
 
 ---
 
-## 📄 License
+## License
 
-Proprietary - Internal Use Only  
-Copyright © 2024 Your Football Club
+MIT License
 
 ---
 
-**Built for elite-level football analytics** ⚽
+Built for elite-level football analytics 
