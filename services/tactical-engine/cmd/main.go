@@ -13,6 +13,7 @@ import (
 	"github.com/rs/zerolog/log"
 	"github.com/tactical-intelligence/tactical-engine/pkg/alerts"
 	"github.com/tactical-intelligence/tactical-engine/pkg/config"
+	"github.com/tactical-intelligence/tactical-engine/pkg/datasources"
 	"github.com/tactical-intelligence/tactical-engine/pkg/ingestor"
 	"github.com/tactical-intelligence/tactical-engine/pkg/natsbridge"
 	"github.com/tactical-intelligence/tactical-engine/pkg/websocketserver"
@@ -63,6 +64,11 @@ func main() {
 
 	// Initialize WebSocket server
 	wsServer := websocketserver.New()
+
+	// Initialize data source manager
+	dataSourceManager := datasources.NewManager()
+	dataSourceHandler := datasources.NewHandler(dataSourceManager)
+	log.Info().Msg("Data source manager initialized with StatsBomb")
 
 	// Start alert consumer goroutine
 	go func() {
@@ -119,6 +125,15 @@ func main() {
 		fmt.Fprintf(w, `{"events_processed":%d,"alerts_generated":%d,"window_events":%d,"directness_ratio":%.3f}`,
 			stats.EventsProcessed, stats.AlertsGenerated, stats.WindowEvents, stats.DirectnessRatio)
 	})
+
+	// Data source endpoints
+	mux.HandleFunc("/api/v1/data/sources", dataSourceHandler.HandleListSources)
+	mux.HandleFunc("/api/v1/data/sources/info", dataSourceHandler.HandleSourceInfo)
+	mux.HandleFunc("/api/v1/data/sources/active", dataSourceHandler.HandleSetActiveSource)
+	mux.HandleFunc("/api/v1/data/competitions", dataSourceHandler.HandleGetCompetitions)
+	mux.HandleFunc("/api/v1/data/matches", dataSourceHandler.HandleGetMatches)
+	mux.HandleFunc("/api/v1/data/events", dataSourceHandler.HandleGetEvents)
+	mux.HandleFunc("/api/v1/data/health", dataSourceHandler.HandleHealthCheck)
 
 	// Start HTTP server
 	addr := fmt.Sprintf(":%s", cfg.Port)
