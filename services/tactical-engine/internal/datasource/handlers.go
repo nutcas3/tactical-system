@@ -1,4 +1,4 @@
-package datasources
+package datasource
 
 import (
 	"encoding/json"
@@ -6,6 +6,7 @@ import (
 	"net/http"
 
 	"github.com/rs/zerolog/log"
+	"github.com/tactical-intelligence/tactical-engine/internal/models"
 )
 
 // Handler handles HTTP requests for data sources
@@ -70,7 +71,7 @@ func (h *Handler) HandleSetActiveSource(w http.ResponseWriter, r *http.Request) 
 		return
 	}
 
-	source := DataSource(request.Source)
+	source := models.DataSource(request.Source)
 	if err := h.manager.SetActiveSource(source); err != nil {
 		log.Error().Err(err).Str("source", request.Source).Msg("Failed to set active source")
 		http.Error(w, err.Error(), http.StatusBadRequest)
@@ -156,13 +157,12 @@ func (h *Handler) HandleGetEvents(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	// Optional: allow specifying source
 	sourceParam := r.URL.Query().Get("source")
-	var events []Event
+	var events []models.Event
 	var err error
 
 	if sourceParam != "" {
-		source := DataSource(sourceParam)
+		source := models.DataSource(sourceParam)
 		events, err = h.manager.GetEventsFrom(source, matchID)
 	} else {
 		events, err = h.manager.GetEvents(matchID)
@@ -174,7 +174,6 @@ func (h *Handler) HandleGetEvents(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	// Limit response size for large event sets
 	maxEvents := 1000
 	limited := false
 	if len(events) > maxEvents {
