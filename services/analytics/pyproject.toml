@@ -10,6 +10,10 @@ dependencies = [
     "numpy>=2.0.0",
     "pandas>=2.2.0",
     "scikit-learn>=1.5.0",
+    "kloppy>=3.14.0",
+    "statsbombpy>=1.11.0",
+    "soccerdata>=1.8.0",
+    "datapackage>=1.15.0",
 ]
 
 [project.optional-dependencies]
