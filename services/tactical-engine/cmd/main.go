@@ -11,12 +11,12 @@ import (
 
 	"github.com/rs/zerolog"
 	"github.com/rs/zerolog/log"
-	"github.com/tactical-intelligence/tactical-engine/pkg/alerts"
-	"github.com/tactical-intelligence/tactical-engine/pkg/config"
-	"github.com/tactical-intelligence/tactical-engine/pkg/datasources"
-	"github.com/tactical-intelligence/tactical-engine/pkg/ingestor"
-	"github.com/tactical-intelligence/tactical-engine/pkg/natsbridge"
-	"github.com/tactical-intelligence/tactical-engine/pkg/websocketserver"
+	"github.com/tactical-intelligence/tactical-engine/internal/config"
+	"github.com/tactical-intelligence/tactical-engine/internal/datasource"
+	"github.com/tactical-intelligence/tactical-engine/internal/ingestor"
+	"github.com/tactical-intelligence/tactical-engine/internal/natsbridge"
+	"github.com/tactical-intelligence/tactical-engine/internal/processor"
+	"github.com/tactical-intelligence/tactical-engine/internal/websocket"
 )
 
 func main() {
@@ -47,7 +47,7 @@ func main() {
 	defer cancel()
 
 	// Initialize tactical processor
-	processor := alerts.NewTacticalProcessor(cfg.Style, cfg.WindowSize)
+	tacticalProcessor := processor.NewTacticalProcessor(cfg.Style, cfg.WindowSize)
 	log.Info().Int("window_seconds", cfg.WindowSize).Msg("Tactical processor initialized")
 
 	// Initialize NATS publisher (optional - degrades gracefully)
@@ -63,11 +63,11 @@ func main() {
 	}
 
 	// Initialize WebSocket server
-	wsServer := websocketserver.New()
+	wsServer := websocket.New()
 
 	// Initialize data source manager
-	dataSourceManager := datasources.NewManager()
-	dataSourceHandler := datasources.NewHandler(dataSourceManager)
+	dataSourceManager := datasource.NewManager()
+	dataSourceHandler := datasource.NewHandler(dataSourceManager)
 	log.Info().Msg("Data source manager initialized with StatsBomb")
 
 	// Start alert consumer goroutine
@@ -76,7 +76,7 @@ func main() {
 			select {
 			case <-ctx.Done():
 				return
-			case alert := <-processor.AlertChannel:
+			case alert := <-tacticalProcessor.AlertChannel:
 				log.Info().
 					Str("severity", alert.Severity).
 					Str("type", alert.AlertType).
@@ -97,7 +97,7 @@ func main() {
 	}()
 
 	// Initialize Opta ingestor
-	optaIngestor := ingestor.New(processor)
+	optaIngestor := ingestor.New(tacticalProcessor)
 
 	// Set up HTTP routes
 	mux := http.NewServeMux()
@@ -120,7 +120,7 @@ func main() {
 
 	// Processor stats
 	mux.HandleFunc("/api/v1/stats", func(w http.ResponseWriter, r *http.Request) {
-		stats := processor.GetStats()
+		stats := tacticalProcessor.GetStats()
 		w.Header().Set("Content-Type", "application/json")
 		fmt.Fprintf(w, `{"events_processed":%d,"alerts_generated":%d,"window_events":%d,"directness_ratio":%.3f}`,
 			stats.EventsProcessed, stats.AlertsGenerated, stats.WindowEvents, stats.DirectnessRatio)
