@@ -28,7 +28,7 @@ type Event struct {
 }
 
 // Metadata contains additional event information
-type Metadata map[string]interface{}
+type Metadata map[string]any
 
 // Match represents a football match
 type Match struct {

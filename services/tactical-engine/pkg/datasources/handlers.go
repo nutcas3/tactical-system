@@ -29,7 +29,7 @@ func (h *Handler) HandleListSources(w http.ResponseWriter, r *http.Request) {
 
 	sources := h.manager.GetAvailableSources()
 	
-	response := map[string]interface{}{
+	response := map[string]any{
 		"sources":       sources,
 		"active_source": h.manager.GetActiveSource(),
 		"count":         len(sources),
@@ -49,7 +49,7 @@ func (h *Handler) HandleSourceInfo(w http.ResponseWriter, r *http.Request) {
 	infos := h.manager.GetAllSourcesInfo()
 
 	w.Header().Set("Content-Type", "application/json")
-	json.NewEncoder(w).Encode(map[string]interface{}{
+	json.NewEncoder(w).Encode(map[string]any{
 		"sources": infos,
 	})
 }
@@ -80,7 +80,7 @@ func (h *Handler) HandleSetActiveSource(w http.ResponseWriter, r *http.Request) 
 	log.Info().Str("source", request.Source).Msg("Active data source changed")
 
 	w.Header().Set("Content-Type", "application/json")
-	json.NewEncoder(w).Encode(map[string]interface{}{
+	json.NewEncoder(w).Encode(map[string]any{
 		"status":        "success",
 		"active_source": source,
 	})
@@ -101,7 +101,7 @@ func (h *Handler) HandleGetCompetitions(w http.ResponseWriter, r *http.Request) 
 	}
 
 	w.Header().Set("Content-Type", "application/json")
-	json.NewEncoder(w).Encode(map[string]interface{}{
+	json.NewEncoder(w).Encode(map[string]any{
 		"source":       h.manager.GetActiveSource(),
 		"competitions": competitions,
 		"count":        len(competitions),
@@ -134,7 +134,7 @@ func (h *Handler) HandleGetMatches(w http.ResponseWriter, r *http.Request) {
 	}
 
 	w.Header().Set("Content-Type", "application/json")
-	json.NewEncoder(w).Encode(map[string]interface{}{
+	json.NewEncoder(w).Encode(map[string]any{
 		"source":         h.manager.GetActiveSource(),
 		"competition_id": competitionID,
 		"season_id":      seasonID,
@@ -182,7 +182,7 @@ func (h *Handler) HandleGetEvents(w http.ResponseWriter, r *http.Request) {
 		limited = true
 	}
 
-	response := map[string]interface{}{
+	response := map[string]any{
 		"source":       h.manager.GetActiveSource(),
 		"match_id":     matchID,
 		"total_events": len(events),
@@ -212,7 +212,7 @@ func (h *Handler) HandleHealthCheck(w http.ResponseWriter, r *http.Request) {
 	}
 
 	w.Header().Set("Content-Type", "application/json")
-	json.NewEncoder(w).Encode(map[string]interface{}{
+	json.NewEncoder(w).Encode(map[string]any{
 		"active_source": h.manager.GetActiveSource(),
 		"sources":       health,
 		"status":        "ok",

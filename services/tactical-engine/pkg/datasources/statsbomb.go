@@ -86,12 +86,12 @@ type StatsBombEvent struct {
 	Timestamp string                 `json:"timestamp"`
 	Minute    int                    `json:"minute"`
 	Second    int                    `json:"second"`
-	Type      map[string]interface{} `json:"type"`
-	Player    map[string]interface{} `json:"player,omitempty"`
-	Team      map[string]interface{} `json:"team"`
+	Type      map[string]any `json:"type"`
+	Player    map[string]any `json:"player,omitempty"`
+	Team      map[string]any `json:"team"`
 	Location  []float64              `json:"location,omitempty"`
-	Pass      map[string]interface{} `json:"pass,omitempty"`
-	Shot      map[string]interface{} `json:"shot,omitempty"`
+	Pass      map[string]any `json:"pass,omitempty"`
+	Shot      map[string]any `json:"shot,omitempty"`
 }
 
 // GetCompetitions fetches all available competitions
@@ -241,7 +241,7 @@ func (c *StatsBombClient) convertEvent(sbEvent StatsBombEvent) Event {
 
 	// Extract pass end location
 	if sbEvent.Pass != nil {
-		if endLoc, ok := sbEvent.Pass["end_location"].([]interface{}); ok && len(endLoc) >= 2 {
+		if endLoc, ok := sbEvent.Pass["end_location"].([]any); ok && len(endLoc) >= 2 {
 			if x, ok := endLoc[0].(float64); ok {
 				endX := (x / 120.0) * 105.0
 				event.EndX = &endX
@@ -251,7 +251,7 @@ func (c *StatsBombClient) convertEvent(sbEvent StatsBombEvent) Event {
 				event.EndY = &endY
 			}
 		}
-		if outcome, ok := sbEvent.Pass["outcome"].(map[string]interface{}); ok {
+		if outcome, ok := sbEvent.Pass["outcome"].(map[string]any); ok {
 			if name, ok := outcome["name"].(string); ok {
 				event.Outcome = name
 			}
@@ -262,7 +262,7 @@ func (c *StatsBombClient) convertEvent(sbEvent StatsBombEvent) Event {
 
 	// Extract shot outcome
 	if sbEvent.Shot != nil {
-		if outcome, ok := sbEvent.Shot["outcome"].(map[string]interface{}); ok {
+		if outcome, ok := sbEvent.Shot["outcome"].(map[string]any); ok {
 			if name, ok := outcome["name"].(string); ok {
 				event.Outcome = name
 			}
