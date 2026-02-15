@@ -1,0 +1,11 @@
+fastapi==0.129.0
+uvicorn[standard]==0.40.0
+numpy==2.4.2
+pandas==3.0.0
+scikit-learn==1.8.0
+pydantic==2.5.2
+psycopg2-binary==2.9.9
+redis==7.1.1
+httpx==0.28.1
+python-dotenv==1.0.0
+kloppy==3.12.0
