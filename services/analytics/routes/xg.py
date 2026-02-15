@@ -2,7 +2,7 @@ from typing import List
 from fastapi import APIRouter
 
 from schemas import ShotRequest
-from models import XGCalculator, ShotEvent
+from services.models import XGCalculator, ShotEvent
 
 router = APIRouter(prefix="/api/v1", tags=["xg"])
 

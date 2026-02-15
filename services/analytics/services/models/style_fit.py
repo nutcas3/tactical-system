@@ -102,7 +102,7 @@ STYLE_PROFILES: Dict[TacticalStyle, StyleProfile] = {
         off_ball_movement=0.60,
     ),
     TacticalStyle.MAVERICK: StyleProfile(
-        name="Maverick",
+        name="Maverick - Messi/Cunha Type",
         pressing_intensity=0.65,
         sprint_distance=0.80,
         high_intensity_runs=0.75,

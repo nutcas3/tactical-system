@@ -2,13 +2,20 @@ from typing import List
 from fastapi import APIRouter, HTTPException
 
 from schemas import StyleFitRequest, BatchStyleFitRequest, PlayerMetricsRequest
-from models import StyleFitCalculator, TacticalStyle, PlayerMetrics, STYLE_PROFILES
+from services.models import StyleFitCalculator, TacticalStyle, PlayerMetrics, STYLE_PROFILES
 
 router = APIRouter(prefix="/api/v1", tags=["style-fit"])
 
 
-@router.get("/styles")
+@router.get("/styles", summary="List all tactical styles", response_description="Dictionary of available tactical styles with their weight profiles")
 async def list_styles():
+    """
+    List all available tactical styles with their weight profiles.
+    
+    Returns a dictionary containing all tactical styles (Gegenpressing, Positional Play, 
+    Counter Attack, Vertical Tiki-Taka, Low Block, Maverick) with their respective 
+    weight configurations for each metric.
+    """
     styles = {}
     for style_enum, profile in STYLE_PROFILES.items():
         styles[style_enum.value] = {
