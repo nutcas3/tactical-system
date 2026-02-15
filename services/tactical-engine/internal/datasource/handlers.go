@@ -1,4 +1,4 @@
-package datasources
+package datasource
 
 import (
 	"encoding/json"
@@ -6,6 +6,7 @@ import (
 	"net/http"
 
 	"github.com/rs/zerolog/log"
+	"github.com/tactical-intelligence/tactical-engine/internal/models"
 )
 
 // Handler handles HTTP requests for data sources
@@ -29,7 +30,7 @@ func (h *Handler) HandleListSources(w http.ResponseWriter, r *http.Request) {
 
 	sources := h.manager.GetAvailableSources()
 	
-	response := map[string]any{
+	response := map[string]interface{}{
 		"sources":       sources,
 		"active_source": h.manager.GetActiveSource(),
 		"count":         len(sources),
@@ -49,7 +50,7 @@ func (h *Handler) HandleSourceInfo(w http.ResponseWriter, r *http.Request) {
 	infos := h.manager.GetAllSourcesInfo()
 
 	w.Header().Set("Content-Type", "application/json")
-	json.NewEncoder(w).Encode(map[string]any{
+	json.NewEncoder(w).Encode(map[string]interface{}{
 		"sources": infos,
 	})
 }
@@ -70,7 +71,7 @@ func (h *Handler) HandleSetActiveSource(w http.ResponseWriter, r *http.Request) 
 		return
 	}
 
-	source := DataSource(request.Source)
+	source := models.DataSource(request.Source)
 	if err := h.manager.SetActiveSource(source); err != nil {
 		log.Error().Err(err).Str("source", request.Source).Msg("Failed to set active source")
 		http.Error(w, err.Error(), http.StatusBadRequest)
@@ -80,7 +81,7 @@ func (h *Handler) HandleSetActiveSource(w http.ResponseWriter, r *http.Request) 
 	log.Info().Str("source", request.Source).Msg("Active data source changed")
 
 	w.Header().Set("Content-Type", "application/json")
-	json.NewEncoder(w).Encode(map[string]any{
+	json.NewEncoder(w).Encode(map[string]interface{}{
 		"status":        "success",
 		"active_source": source,
 	})
@@ -101,7 +102,7 @@ func (h *Handler) HandleGetCompetitions(w http.ResponseWriter, r *http.Request) 
 	}
 
 	w.Header().Set("Content-Type", "application/json")
-	json.NewEncoder(w).Encode(map[string]any{
+	json.NewEncoder(w).Encode(map[string]interface{}{
 		"source":       h.manager.GetActiveSource(),
 		"competitions": competitions,
 		"count":        len(competitions),
@@ -134,7 +135,7 @@ func (h *Handler) HandleGetMatches(w http.ResponseWriter, r *http.Request) {
 	}
 
 	w.Header().Set("Content-Type", "application/json")
-	json.NewEncoder(w).Encode(map[string]any{
+	json.NewEncoder(w).Encode(map[string]interface{}{
 		"source":         h.manager.GetActiveSource(),
 		"competition_id": competitionID,
 		"season_id":      seasonID,
@@ -156,13 +157,12 @@ func (h *Handler) HandleGetEvents(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	// Optional: allow specifying source
 	sourceParam := r.URL.Query().Get("source")
-	var events []Event
+	var events []models.Event
 	var err error
 
 	if sourceParam != "" {
-		source := DataSource(sourceParam)
+		source := models.DataSource(sourceParam)
 		events, err = h.manager.GetEventsFrom(source, matchID)
 	} else {
 		events, err = h.manager.GetEvents(matchID)
@@ -174,7 +174,6 @@ func (h *Handler) HandleGetEvents(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	// Limit response size for large event sets
 	maxEvents := 1000
 	limited := false
 	if len(events) > maxEvents {
@@ -182,7 +181,7 @@ func (h *Handler) HandleGetEvents(w http.ResponseWriter, r *http.Request) {
 		limited = true
 	}
 
-	response := map[string]any{
+	response := map[string]interface{}{
 		"source":       h.manager.GetActiveSource(),
 		"match_id":     matchID,
 		"total_events": len(events),
@@ -212,7 +211,7 @@ func (h *Handler) HandleHealthCheck(w http.ResponseWriter, r *http.Request) {
 	}
 
 	w.Header().Set("Content-Type", "application/json")
-	json.NewEncoder(w).Encode(map[string]any{
+	json.NewEncoder(w).Encode(map[string]interface{}{
 		"active_source": h.manager.GetActiveSource(),
 		"sources":       health,
 		"status":        "ok",
