@@ -37,8 +37,18 @@ async def list_styles():
     return {"styles": styles}
 
 
-@router.post("/style-fit")
+@router.post("/style-fit", summary="Calculate Style-Fit score for a player", response_description="Style-Fit score with breakdown")
 async def calculate_style_fit(request: StyleFitRequest):
+    """
+    Calculate Style-Fit Score for a single player against a tactical style.
+    
+    Evaluates how well a player's metrics align with the requirements of a specific
+    tactical style (e.g., Gegenpressing, Maverick). Returns a score from 0-100 with
+    detailed breakdown of individual metric contributions.
+    
+    - **style**: Tactical style name (gegenpressing, positional_play, counter_attack, vertical_tiki_taka, low_block, maverick)
+    - **player**: Player metrics including physical output, passing stats, and tactical positioning
+    """
     try:
         style_enum = TacticalStyle(request.style)
     except ValueError:
@@ -53,8 +63,18 @@ async def calculate_style_fit(request: StyleFitRequest):
     return result
 
 
-@router.post("/style-fit/batch")
+@router.post("/style-fit/batch", summary="Calculate Style-Fit for multiple players", response_description="Sorted list of Style-Fit scores")
 async def calculate_batch_style_fit(request: BatchStyleFitRequest):
+    """
+    Calculate Style-Fit Scores for multiple players, sorted by score.
+    
+    Batch endpoint for evaluating multiple players against a single tactical style.
+    Useful for recruitment analysis and squad assessment. Results are automatically
+    sorted from highest to lowest fit score.
+    
+    - **style**: Tactical style to evaluate against
+    - **players**: List of player metrics to evaluate
+    """
     try:
         style_enum = TacticalStyle(request.style)
     except ValueError:
