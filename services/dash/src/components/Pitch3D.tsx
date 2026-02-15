@@ -166,9 +166,7 @@ function Line({ points, color, lineWidth }: { points: [number, number, number][]
   }, [points])
 
   return (
-    <line geometry={geometry}>
-      <lineBasicMaterial color={color} linewidth={lineWidth} />
-    </line>
+    <primitive object={new THREE.Line(geometry, new THREE.LineBasicMaterial({ color, linewidth: lineWidth }))} />
   )
 }
 
