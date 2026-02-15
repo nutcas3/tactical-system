@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, useCallback } from "react";
 import type { UIPayload } from "../types";
 
-const WS_URL = process.env.NEXT_PUBLIC_WS_URL || "ws://localhost:8080";
+const WS_URL = import.meta.env.VITE_WS_URL || "ws://localhost:8080";
 
 interface UseWebSocketReturn {
   alerts: UIPayload[];
@@ -20,7 +20,7 @@ export function useWebSocket(matchId: string): UseWebSocketReturn {
   );
   const [systemAdherence, setSystemAdherence] = useState(85);
   const wsRef = useRef<WebSocket | null>(null);
-  const reconnectTimeout = useRef<NodeJS.Timeout | null>(null);
+  const reconnectTimeout = useRef<number | null>(null);
 
   const connect = useCallback(() => {
     if (wsRef.current?.readyState === WebSocket.OPEN) return;
