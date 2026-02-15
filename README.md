@@ -3,9 +3,13 @@
 > **Professional-grade sports analytics system for football clubs**  
 > Real-time tactical insights from pitch to iPad in under 100ms
 
-[![Go Version](https://img.shields.io/badge/go-1.21-blue.svg)](https://golang.org)
-[![Python Version](https://img.shields.io/badge/python-3.11-blue.svg)](https://python.org)
-[![Next.js](https://img.shields.io/badge/next.js-14-black.svg)](https://nextjs.org)
+[![Go Version](https://img.shields.io/badge/go-1.25.6-blue.svg)](https://golang.org)
+[![Python Version](https://img.shields.io/badge/python-3.11+-blue.svg)](https://python.org)
+[![React Version](https://img.shields.io/badge/react-18.3.1-blue.svg)](https://react.org)
+[![TypeScript](https://img.shields.io/badge/typescript-5.9.3-blue.svg)](https://typescriptlang.org)
+[![Vite](https://img.shields.io/badge/vite-8.0.0-orange.svg)](https://vitejs.dev)
+[![TailwindCSS](https://img.shields.io/badge/tailwindcss-4.0.0-cyan.svg)](https://tailwindcss.com)
+[![Three.js](https://img.shields.io/badge/three.js-0.171.0-black.svg)](https://threejs.org)
 
 ---
 
